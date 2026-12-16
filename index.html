@@ -1,1 +1,130 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="衝動的なお金の移動を防ぐためのセルフチェックアプリ">
+  <title>Money Pause</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo">Money Pause</div>
+      <p>お金を動かす前に、少し立ち止まろう。</p>
+    </header>
+
+    <section id="home" class="panel">
+      <h1>今、お金を使おうとしていますか？</h1>
+      <p>
+        まずは一度、使う理由を整理しましょう。
+        ここではお金を動かすことを禁止するのではなく、
+        冷静に判断する時間を作ります。
+      </p>
+      <button id="startButton" class="primary">
+        相談を始める
+      </button>
+    </section>
+
+    <section id="question" class="panel hidden">
+      <h2>状況を教えてください</h2>
+
+      <form id="checkForm">
+        <label for="purpose">何にお金を使いますか？</label>
+        <select id="purpose" required>
+          <option value="">選択してください</option>
+          <option value="transport">交通費・帰宅費用</option>
+          <option value="food">食事・生活に必要な費用</option>
+          <option value="bill">支払い・緊急の用事</option>
+          <option value="entertainment">飲み代・遊び</option>
+          <option value="shopping">買い物</option>
+          <option value="other">その他</option>
+        </select>
+
+        <label for="amount">必要な金額（円）</label>
+        <input
+          id="amount"
+          type="number"
+          min="1"
+          max="10000000"
+          placeholder="例：10000"
+          required
+        >
+
+        <label for="drinking">現在の酔い具合</label>
+        <select id="drinking" required>
+          <option value="">選択してください</option>
+          <option value="0">飲酒していない</option>
+          <option value="1">少し飲んでいる</option>
+          <option value="2">かなり酔っている</option>
+          <option value="3">判断力に自信がない</option>
+        </select>
+
+        <label for="urgency">どのくらい急ぎですか？</label>
+        <select id="urgency" required>
+          <option value="">選択してください</option>
+          <option value="0">今すぐ必要</option>
+          <option value="1">今日中に必要</option>
+          <option value="2">明日でも問題ない</option>
+        </select>
+
+        <label for="postpone">明日まで延期できますか？</label>
+        <select id="postpone" required>
+          <option value="">選択してください</option>
+          <option value="yes">できる</option>
+          <option value="no">できない</option>
+          <option value="unknown">わからない</option>
+        </select>
+
+        <label for="reason">使う理由を具体的に教えてください</label>
+        <textarea
+          id="reason"
+          rows="3"
+          maxlength="500"
+          placeholder="例：もう少し飲みたいから"
+          required
+        ></textarea>
+
+        <button type="submit" class="primary">
+          判定する
+        </button>
+      </form>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <h2>今回の判定</h2>
+      <div id="riskLevel" class="risk"></div>
+      <p id="advice"></p>
+
+      <div class="result-detail">
+        <p id="reasonText"></p>
+        <p id="amountText"></p>
+      </div>
+
+      <div id="timerArea" class="hidden">
+        <h3>冷却時間</h3>
+        <p id="timer">15:00</p>
+        <button id="timerButton" class="secondary">
+          15分の冷却を開始
+        </button>
+      </div>
+
+      <button id="restartButton" class="primary">
+        最初に戻る
+      </button>
+    </section>
+
+    <footer>
+      <p>Money Pause - 自分のお金を自分で守る。</p>
+      <p class="small">
+        このアプリは判断を補助するものであり、
+        銀行アプリの操作を制限するものではありません。
+      </p>
+    </footer>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
