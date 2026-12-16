@@ -1,2 +1,0 @@
-# MoneyPause
-test env
